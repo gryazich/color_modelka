@@ -6,8 +6,8 @@ class Gui:
     def __init__(self, root):
         self.vm = Vm()
         self.root = root
-        self.snap = {"RGB": {}, "CMYK": {}, "HLS": {}}  # точные значения блоков (до сдвига)
-        self.expected = {}  # (блок, имя) -> что стоит на ползунке после программной записи
+        self.snap = {"RGB": {}, "CMYK": {}, "HLS": {}}
+        self.expected = {} 
         root.title("Цветовые модели: RGB / CMYK / HLS")
         root.geometry("560x560")
 
@@ -81,8 +81,8 @@ class Gui:
             var, sld = widgets[k]
             var.set(f"{v:.3f}" if isinstance(v, float) else str(v))
             sld.set(v)
-            self.expected[(title, k)] = float(sld.get())  # что реально встало на ползунок
-            self.snap[title][k] = v                        # точное значение, без округления ползунка
+            self.expected[(title, k)] = float(sld.get())  
+            self.snap[title][k] = v                       
 
     def open_palette(self):
         _, hexval = colorchooser.askcolor(color="#%02x%02x%02x" % (self.vm.r, self.vm.g, self.vm.b))
@@ -100,7 +100,7 @@ class Gui:
         if skip != "CMYK": self.write("CMYK", (c, m, y, k))
         if skip != "HLS": self.write("HLS", (h, l, s))
         self.preview.config(bg="#%02x%02x%02x" % (r, g, b))
-        self.warn.config(text="некорректное значение обрезано/округлено" if d["warn"] else "")
+        self.warn.config(text="некорректное значение обрезано" if d["warn"] else "")
 
 def run():
     root = tk.Tk()
