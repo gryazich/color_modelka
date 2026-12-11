@@ -260,4 +260,5 @@ def main():
     print('Файлов:', n, '| повреждённых:', sum(r[7] == 'Файл повреждён' for r in rows))
 
 
-main()
+if __name__ == '__main__':
+    main()
